@@ -1,38 +1,121 @@
 <!doctype html>
-<html lang="en">
+<html lang="vi">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Document</title>
-    <link rel="stylesheet" href="style.css" />
+    <title>Bài 4 - CSS3 Transition & Animation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background: #f4f6f9;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+      }
+
+      /* 1. Card sản phẩm hiệu ứng Transition & Transform */
+      .card {
+        width: 280px;
+        background: white;
+        border-radius: 12px;
+        padding: 20px;
+        text-align: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        /* Chuyển động mượt 0.3 giây cho tất cả biến đổi */
+        transition:
+          transform 0.3s ease,
+          box-shadow 0.3s ease;
+      }
+
+      /* Hover: Phóng to nhẹ + Nâng khối + Đổ bóng sâu */
+      .card:hover {
+        transform: translateY(-8px) scale(1.02);
+        box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+      }
+
+      .card img {
+        width: 100%;
+        height: 160px;
+        object-fit: contain;
+        border-radius: 8px;
+        transition: transform 0.4s ease;
+      }
+
+      /* Hover Card: Ảnh bên trong xoay nhẹ */
+      .card:hover img {
+        transform: scale(1.05) rotate(1deg);
+      }
+
+      .btn-action {
+        margin-top: 15px;
+        padding: 10px 20px;
+        border: none;
+        background: #008080;
+        color: white;
+        font-weight: bold;
+        border-radius: 6px;
+        cursor: pointer;
+        transition:
+          background 0.2s ease,
+          transform 0.1s ease;
+      }
+
+      .btn-action:hover {
+        background: #005656;
+      }
+      .btn-action:active {
+        transform: scale(0.95);
+      } /* Nút ấn lún xuống khi click */
+
+      /* 2. Loading Spinner sử dụng @keyframes Animation */
+      .spinner-container {
+        text-align: center;
+      }
+
+      .spinner {
+        width: 40px;
+        height: 40px;
+        border: 4px solid #e0e0e0;
+        border-top: 4px solid #008080;
+        border-radius: 50%;
+        /* Gọi animation xoay tròn lặp vô hạn */
+        animation: spin 1s linear infinite;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
   </head>
   <body>
-    <header>
-      <nav>Link</nav>
-      <form>Tiemkiem</form>
-    </header>
-    <main id="main">
-      <section>logo</section>
-      <section>banner</section>
-      <section>
-        <div class="card">
-          <img
-            class="image"
-            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSz6UGmTOsYoCZa9mbCI_OXAcv9fx2wEKEDRfJCqAB6vA&s=10"
-            alt="Sản phẩm"
-          />
-          <h3 class="title">Trà Thạch Vải Poly</h3>
-          <div class="pricebox">
-            <p class="price">25.000 VNĐ</p>
-            <p class="priceold">35.000 VNĐ</p>
-          </div>
-        </div>
-      </section>
-    </main>
-    <footer>
-      <div>
-        <p>Footer</p>
-      </div>
-    </footer>
+    <!-- Khối Card với Transition & Transform -->
+    <div class="card">
+      <img
+        src="https://congthucphache.com/wp-content/uploads/2025/12/TRA-SUA-FULL-TOPPING-1.png"
+        alt="Demo Product"
+      />
+      <h3 style="margin: 12px 0 6px">Trà Sữa Poly 3D</h3>
+      <p style="color: #e53935; font-weight: bold">35.000 VNĐ</p>
+      <button class="btn-action">Thêm Vào Giỏ</button>
+    </div>
+
+    <!-- Khối Spinner với Animation -->
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <p style="margin-top: 10px; font-size: 14px; color: #666">
+        Đang tải dữ liệu...
+      </p>
+    </div>
   </body>
 </html>
